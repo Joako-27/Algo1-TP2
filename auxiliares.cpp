@@ -14,50 +14,50 @@ using namespace std;
 
 /** O(1), ya que no hay ciclos.
  */
-bool coordenadaDentroDelTablero(int c, int n){
-    return c>=0&&c<n;
+bool coordenadaDentroDelTablero(int c, int n) {
+    return c >= 0 && c < n;
 }
 
 /** O(1), ya que no hay ciclos.
  */
-bool posicionValida(pos p, int n){
-    return coordenadaDentroDelTablero(p.first, n)&&coordenadaDentroDelTablero(p.second, n);
+bool posicionValida(pos p, int n) {
+    return coordenadaDentroDelTablero(p.first, n) && coordenadaDentroDelTablero(p.second, n);
 }
 
 /** O(1), ya que no hay ciclos.
  */
-bool hayMinaEnPosicion(tablero& t, pos p){
+bool hayMinaEnPosicion(tablero &t, pos p) {
     return t[p.first][p.second] == cMINA;
 }
 
 /** O(n), ya que recorre en el peor de los casos (el caso donde la posición no fue jugada) cada elemento de j
  *  exactamente 1 vez.
  */
-bool posicionYaJugada(pos p, jugadas& j){
+bool posicionYaJugada(pos p, jugadas &j) {
     int i = 0;
     int n = j.size();
-    while(i<n&&(j[i].first.first!=p.first||j[i].first.second!=p.second)) i++; // Recorre j
-    return i<n;
+    while (i < n && (j[i].first.first != p.first || j[i].first.second != p.second)) i++; // Recorre j
+    return i < n;
 }
 
 /** O(n), ya que recorre en el peor de los casos (el caso donde la posición no posee bandera) cada elemento
  *  de b exactamente 1 vez.
  */
-bool posicionConBandera(pos p, banderitas& b){
+bool posicionConBandera(pos p, banderitas &b) {
     int i = 0;
     int n = b.size();
-    while(i<n&&(b[i].first!=p.first||b[i].second!=p.second)) i++; // Recorre b
-    return i<n;
+    while (i < n && (b[i].first != p.first || b[i].second != p.second)) i++; // Recorre b
+    return i < n;
 }
 
 /** O(n), ya que recorre en el peor de los casos (el caso donde la posición no fue jugada) cada elemento de j
  *  exactamente 1 vez.
  */
-int minasAlrededorDeJugada(pos p, jugadas& j){
+int minasAlrededorDeJugada(pos p, jugadas &j) {
     int i = 0;
     int n = j.size();
-    while(i<n&&(j[i].first.first!=p.first||j[i].first.second!=p.second)) i++; // Recorre j
-    if(i<n) return j[i].second;
+    while (i < n && (j[i].first.first != p.first || j[i].first.second != p.second)) i++; // Recorre j
+    if (i < n) return j[i].second;
     else return -1; // Devuelve -1 en caso de que la posición no haya sido jugada o sea imposible de jugarla.
 }
 
@@ -69,30 +69,30 @@ int minasAlrededorDeJugada(pos p, jugadas& j){
  *  función auxiliar usada), la cual recorre a lo sumo 1 vez a j, por lo que al estar estas llamadas acotadas
  *  por una constante se justifica la complejidad anteriormente dicha (O(12n)=O(n)).
  */
-bool esAdyacenteA121(pos p, jugadas& j){
-    bool res = es121Horizontal(pos(p.first-1, p.second), j);
-    res = res || es121Horizontal(pos(p.first+1, p.second), j);
-    res = res || es121Vertical(pos(p.first, p.second-1), j);
-    res = res || es121Vertical(pos(p.first, p.second+1), j);
+bool esAdyacenteA121(pos p, jugadas &j) {
+    bool res = es121Horizontal(pos(p.first - 1, p.second), j);
+    res = res || es121Horizontal(pos(p.first + 1, p.second), j);
+    res = res || es121Vertical(pos(p.first, p.second - 1), j);
+    res = res || es121Vertical(pos(p.first, p.second + 1), j);
     return res;
 }
 
 /** O(n), ya que puede llamar en el peor de los casos (que se forme el patrón 121) 3 veces a
  *  minasAlrededorDeJugada, con complejidad O(n), donde n es la longitud de j;
  */
-bool es121Vertical(pos p, jugadas& j){
-    bool res = minasAlrededorDeJugada(pos(p.first-1, p.second), j)==1;
-    res = res && minasAlrededorDeJugada(p, j)==2;
-    res = res && minasAlrededorDeJugada(pos(p.first+1, p.second), j)==1;
+bool es121Vertical(pos p, jugadas &j) {
+    bool res = minasAlrededorDeJugada(pos(p.first - 1, p.second), j) == 1;
+    res = res && minasAlrededorDeJugada(p, j) == 2;
+    res = res && minasAlrededorDeJugada(pos(p.first + 1, p.second), j) == 1;
     return res;
 }
 
 /** O(n), ya que puede llamar en el peor de los casos (que se forme el patrón 121) 3 veces a
  *  minasAlrededorDeJugada, con complejidad O(n), donde n es la longitud de j;
  */
-bool es121Horizontal(pos p, jugadas& j){
-    bool res = minasAlrededorDeJugada(pos(p.first, p.second-1), j)==1;
-    res = res && minasAlrededorDeJugada(p, j)==2;
-    res = res && minasAlrededorDeJugada(pos(p.first, p.second+1), j)==1;
+bool es121Horizontal(pos p, jugadas &j) {
+    bool res = minasAlrededorDeJugada(pos(p.first, p.second - 1), j) == 1;
+    res = res && minasAlrededorDeJugada(p, j) == 2;
+    res = res && minasAlrededorDeJugada(pos(p.first, p.second + 1), j) == 1;
     return res;
 }
