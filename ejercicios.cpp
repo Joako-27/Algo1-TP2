@@ -20,8 +20,10 @@ int minasAdyacentes(tablero &t, pos p) {
     int res = 0;
     for (int i = p.first - 1; i <= p.first + 1; i++) {
         for (int j = p.second - 1; j <= p.second + 1; j++) {
-            if (i == p.first && j == p.second) continue;
-            if (posicionValida(pos(i, j), t.size()) && t[i][j] == cMINA) res++;
+            if (i == p.first && j == p.second)
+                continue;
+            if (posicionValida(pos(i, j), t.size()) && t[i][j] == cMINA)
+                res++;
         }
     }
     return res;
@@ -36,8 +38,10 @@ int minasAdyacentes(tablero &t, pos p) {
  */
 void cambiarBanderita(tablero &t, jugadas &j, pos p, banderitas &b) {
     int i = 0;
-    while (i < b.size() && (b[i].first != p.first || b[i].second != p.second)) i++;
-    if (i == b.size()) b.push_back(p);
+    while (i < b.size() && (b[i].first != p.first || b[i].second != p.second))
+        i++;
+    if (i == b.size())
+        b.push_back(p);
     else {
         /** Recorre el resto de b desde la posición i, pasando por cada elemento exactamente 1 vez, por lo que
          *  este ciclo posee complejidad O(n).
@@ -56,7 +60,8 @@ void cambiarBanderita(tablero &t, jugadas &j, pos p, banderitas &b) {
  */
 bool perdio(tablero &t, jugadas &j) {
     int i = 0;
-    while (i < j.size() && !hayMinaEnPosicion(t, j[i].first)) i++;
+    while (i < j.size() && !hayMinaEnPosicion(t, j[i].first))
+        i++;
     return i < j.size();
 }
 
@@ -74,7 +79,8 @@ bool gano(tablero &t, jugadas &j) {
     // Recorre t
     for (int x = 0; x < n; x++) {
         for (int y = 0; y < n; y++) {
-            if (t[x][y] == cVACIA) cantidadDeCeldasVacías++;
+            if (t[x][y] == cVACIA)
+                cantidadDeCeldasVacías++;
         }
     }
 
@@ -113,16 +119,21 @@ void jugarPlus(tablero &t, banderitas &b, pos p, jugadas &j) {
     while (!posicionesAConsiderar.empty()) {
         pos cursor = posicionesAConsiderar[posicionesAConsiderar.size() - 1];
         posicionesAConsiderar.pop_back();
-        if (!posicionValida(cursor, t.size())) continue;            //O(1)
-        if (t[cursor.first][cursor.second] == cMINA) continue;      //O(1)
-        if (posicionYaJugada(cursor, j)) continue;               //O(k)
-        if (posicionConBandera(cursor, b)) continue;             //O(l)
+        if (!posicionValida(cursor, t.size()))
+            continue;                           //O(1)
+        if (t[cursor.first][cursor.second] == cMINA)
+            continue;                           //O(1), Uncovered!
+        if (posicionYaJugada(cursor, j))
+            continue;                           //O(k), Uncovered!
+        if (posicionConBandera(cursor, b))
+            continue;                           //O(l)
         int minasCercaDeCursor = minasAdyacentes(t, cursor);  //O(1)
         if (minasCercaDeCursor == 0) {
             //O(1), itera un numero constante de veces (3).
             for (int x = cursor.first - 1; x <= cursor.first + 1; x++) {
                 for (int y = cursor.second - 1; y <= cursor.second + 1; y++) { //O(1)
-                    if (x == cursor.first && y == cursor.second) continue;
+                    if (x == cursor.first && y == cursor.second)
+                        continue;
                     posicionesAConsiderar.push_back(pos(x, y));
                 }
             }

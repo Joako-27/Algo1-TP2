@@ -35,13 +35,21 @@ TEST(cambiarBanderitaTEST, ponerBanderita){
     cambiarBanderita(banderitasT, banderitasJugadasValidas, pos(1,0), b);
     ASSERT_EQ(b.size(), 1);
 }
+
 TEST(cambiarBanderitaTEST, sacarBanderita){
     banderitas b = banderitas({pos(0,0)});
     cambiarBanderita(banderitasT, banderitasJugadasValidas, pos(0,0), b);
     ASSERT_EQ(b.size(), 0);
 }
+
 TEST(cambiarBanderitaTEST, sacarBanderitaMasDeUnElemento){
     banderitas b = banderitas({pos(0,0), pos(0, 1)});
     cambiarBanderita(banderitasT, banderitasJugadasValidas, pos(0,0), b);
     ASSERT_EQ(b.size(), 1);
+}
+
+TEST(cambiarBanderitaTEST, sacarBanderitaNoEnPrimeraPosicion){
+    banderitas b = banderitas({pos(0, 0), pos(0, 1), pos(0, 2), pos(0, 3)});
+    cambiarBanderita(banderitasT, banderitasJugadasValidas, pos(0, 1), b);
+    ASSERT_EQ(b, banderitas({pos(0, 0), pos(0, 2), pos(0, 3)}));
 }
