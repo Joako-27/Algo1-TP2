@@ -57,6 +57,7 @@ TEST(jugarPlusTEST, unoSoloDesbloqueable){
     ASSERT_EQ(j[0].first.second, 1);
     ASSERT_EQ(j[0].second, 5);
 }
+
 TEST(jugarPlusTEST, variosDesbloqueables){
     jugadas j = {};
     banderitas b = {};
@@ -73,6 +74,7 @@ TEST(jugarPlusTEST, variosDesbloqueables){
     ASSERT_TRUE(posicionYaJugada(pos(3, 2), j));
     ASSERT_TRUE(posicionYaJugada(pos(3, 3), j));
 }
+
 TEST(jugarPlusTEST, variosDesbloqueablesConBanderaEnAlgunas){
     jugadas j = {};
     banderitas b = {
@@ -86,6 +88,34 @@ TEST(jugarPlusTEST, variosDesbloqueablesConBanderaEnAlgunas){
     ASSERT_EQ(b.size(), 2);
     ASSERT_TRUE(posicionYaJugada(pos(1, 2), j));
     ASSERT_TRUE(posicionYaJugada(pos(1, 3), j));
+    ASSERT_TRUE(posicionYaJugada(pos(2, 2), j));
+    ASSERT_TRUE(posicionYaJugada(pos(2, 3), j));
+    ASSERT_TRUE(posicionYaJugada(pos(3, 1), j));
+    ASSERT_TRUE(posicionYaJugada(pos(3, 2), j));
+    ASSERT_TRUE(posicionYaJugada(pos(3, 3), j));
+}
+
+TEST(jugarPlusTEST, juegaEnUnaMina){
+    jugadas j = {};
+    banderitas b = {};
+    jugarPlus(jugarPlusTUnoDesbloqueable, b, pos(0, 0), j);
+
+    jugadas esperado = { jugada(pos(0, 0), 2)};
+    ASSERT_EQ(j, esperado);
+    ASSERT_TRUE(perdio(jugarPlusTUnoDesbloqueable, j));
+}
+
+TEST(jugarPlusTEST, jugarEnCeroAlLadoDePosicionDesbloqueada){
+    jugadas j = {}, esperado = {jugada(pos(1, 1), 5)};
+    banderitas b = {};
+    jugarPlus(jugarPlusTVariosDesbloqueables, b, pos(1, 1), j);
+    ASSERT_EQ(j, esperado);
+    jugarPlus(jugarPlusTVariosDesbloqueables, b, pos(2, 2), j);
+    ASSERT_EQ(j.size(), 9);
+    ASSERT_TRUE(posicionYaJugada(pos(1, 1), j));
+    ASSERT_TRUE(posicionYaJugada(pos(1, 2), j));
+    ASSERT_TRUE(posicionYaJugada(pos(1, 3), j));
+    ASSERT_TRUE(posicionYaJugada(pos(2, 1), j));
     ASSERT_TRUE(posicionYaJugada(pos(2, 2), j));
     ASSERT_TRUE(posicionYaJugada(pos(2, 3), j));
     ASSERT_TRUE(posicionYaJugada(pos(3, 1), j));

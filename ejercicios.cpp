@@ -110,6 +110,12 @@ bool gano(tablero &t, jugadas &j) {
  *  tanto, se resuelve que el algoritmo tiene complejidad computacional O(n^2*(k+l)).
  */
 void jugarPlus(tablero &t, banderitas &b, pos p, jugadas &j) {
+    // Si tiene una mina, nunca vamos a revelar más posiciones que la jugada
+    if (t[p.first][p.second] == cMINA) {
+        j.push_back(jugada(p, minasAdyacentes(t, p)));
+        return;
+    }
+
     // Mantiene todas las celdas adyacentes a las celdas previamente
     // analizadas que no tenían minas alrededor.
     vector<pos> posicionesAConsiderar;
@@ -121,10 +127,8 @@ void jugarPlus(tablero &t, banderitas &b, pos p, jugadas &j) {
         posicionesAConsiderar.pop_back();
         if (!posicionValida(cursor, t.size()))
             continue;                           //O(1)
-        if (t[cursor.first][cursor.second] == cMINA)
-            continue;                           //O(1), Uncovered!
         if (posicionYaJugada(cursor, j))
-            continue;                           //O(k), Uncovered!
+            continue;                           //O(k)
         if (posicionConBandera(cursor, b))
             continue;                           //O(l)
         int minasCercaDeCursor = minasAdyacentes(t, cursor);  //O(1)
