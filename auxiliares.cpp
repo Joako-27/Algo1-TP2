@@ -21,7 +21,8 @@ bool coordenadaDentroDelTablero(int c, int n) {
 /** O(1), ya que no hay ciclos.
  */
 bool posicionValida(pos p, int n) {
-    return coordenadaDentroDelTablero(p.first, n) && coordenadaDentroDelTablero(p.second, n);
+    return coordenadaDentroDelTablero(p.first, n)
+        && coordenadaDentroDelTablero(p.second, n);
 }
 
 /** O(1), ya que no hay ciclos.
@@ -70,29 +71,29 @@ int minasAlrededorDeJugada(pos p, jugadas &j) {
  *  por una constante se justifica la complejidad anteriormente dicha (O(12n)=O(n)).
  */
 bool esAdyacenteA121(pos p, jugadas &j) {
-    bool res = es121Horizontal(pos(p.first - 1, p.second), j);
-    res = res || es121Horizontal(pos(p.first + 1, p.second), j);
-    res = res || es121Vertical(pos(p.first, p.second - 1), j);
-    res = res || es121Vertical(pos(p.first, p.second + 1), j);
-    return res;
+    return
+        es121Horizontal(pos(p.first - 1, p.second), j) ||
+        es121Horizontal(pos(p.first + 1, p.second), j) ||
+        es121Vertical(pos(p.first, p.second - 1), j) ||
+        es121Vertical(pos(p.first, p.second + 1), j);
 }
 
 /** O(n), ya que puede llamar en el peor de los casos (que se forme el patrón 121) 3 veces a
  *  minasAlrededorDeJugada, con complejidad O(n), donde n es la longitud de j;
  */
 bool es121Vertical(pos p, jugadas &j) {
-    bool res = minasAlrededorDeJugada(pos(p.first - 1, p.second), j) == 1;
-    res = res && minasAlrededorDeJugada(p, j) == 2;
-    res = res && minasAlrededorDeJugada(pos(p.first + 1, p.second), j) == 1;
-    return res;
+    return
+        minasAlrededorDeJugada(pos(p.first - 1, p.second), j) == 1 &&
+        minasAlrededorDeJugada(p, j) == 2 &&
+        minasAlrededorDeJugada(pos(p.first + 1, p.second), j) == 1;
 }
 
 /** O(n), ya que puede llamar en el peor de los casos (que se forme el patrón 121) 3 veces a
  *  minasAlrededorDeJugada, con complejidad O(n), donde n es la longitud de j;
  */
 bool es121Horizontal(pos p, jugadas &j) {
-    bool res = minasAlrededorDeJugada(pos(p.first, p.second - 1), j) == 1;
-    res = res && minasAlrededorDeJugada(p, j) == 2;
-    res = res && minasAlrededorDeJugada(pos(p.first, p.second + 1), j) == 1;
-    return res;
+    return
+        minasAlrededorDeJugada(pos(p.first, p.second - 1), j) == 1 &&
+        minasAlrededorDeJugada(p, j) == 2 &&
+        minasAlrededorDeJugada(pos(p.first, p.second + 1), j) == 1;
 }

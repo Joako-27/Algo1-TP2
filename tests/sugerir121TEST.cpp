@@ -44,21 +44,21 @@ using namespace std;
 // │ 0 │ 0 │ 1 │ * │ 1 │
 // └───┴───┴───┴───┴───┘
 
-tablero sugerir123TSinPatron = {
+tablero sugerir121TSinPatron = {
         { cMINA,  cMINA,  cVACIA, cVACIA, cVACIA },
         { cVACIA, cVACIA, cVACIA, cMINA,  cVACIA },
         { cVACIA, cMINA,  cVACIA, cVACIA, cVACIA },
         { cVACIA, cVACIA, cVACIA, cVACIA, cVACIA },
         { cMINA,  cVACIA, cMINA,  cVACIA, cVACIA },
 };
-tablero sugerir123TConPatron = {
+tablero sugerir121TConPatron = {
         { cMINA,  cMINA,  cVACIA, cMINA, cVACIA },
         { cVACIA, cVACIA, cVACIA, cVACIA,  cVACIA },
         { cVACIA, cMINA,  cVACIA, cVACIA, cVACIA },
         { cVACIA, cVACIA, cVACIA, cVACIA, cVACIA },
         { cVACIA,  cVACIA, cVACIA,  cMINA, cVACIA },
 };
-tablero sugerir123TConMultiplesPatrones = {
+tablero sugerir121TConMultiplesPatrones = {
         { cMINA,  cMINA,  cVACIA, cVACIA, cVACIA },
         { cVACIA, cVACIA, cVACIA, cVACIA,  cVACIA },
         { cVACIA, cMINA,  cVACIA, cVACIA, cVACIA },
@@ -78,18 +78,20 @@ TEST(sugerir121TEST, sinPatron){
     banderitas b = {
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TSinPatron, b, j, p);
     ASSERT_FALSE(f);
 }
+
 TEST(sugerir121TEST, sinPatronSinJugadas){
     jugadas j = {
     };
     banderitas b = {
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TSinPatron, b, j, p);
     ASSERT_FALSE(f);
 }
+
 TEST(sugerir121TEST, conPatron){
     jugadas j = {
             jugada(pos(3, 2), 2),jugada(pos(2, 2), 1),jugada(pos(4, 2), 1),
@@ -103,11 +105,12 @@ TEST(sugerir121TEST, conPatron){
             pos(4, 0), pos(4, 4), pos(1, 2)
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TConPatron, b, j, p);
     ASSERT_TRUE(f);
     bool r = p.first==3&&(p.second==1||p.second==3);
     ASSERT_TRUE(r);
 }
+
 TEST(sugerir121TEST, conPatronPosicionesOcupadasConJugadas){
     jugadas j = {
             jugada(pos(3, 2), 2),jugada(pos(2, 2), 1),jugada(pos(4, 2), 1),
@@ -123,9 +126,10 @@ TEST(sugerir121TEST, conPatronPosicionesOcupadasConJugadas){
             pos(4, 0), pos(4, 4), pos(1, 2)
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TConPatron, b, j, p);
     ASSERT_FALSE(f);
 }
+
 TEST(sugerir121TEST, conPatronPosicionesOcupadasConBanderas){
     jugadas j = {
             jugada(pos(3, 2), 2),jugada(pos(2, 2), 1),jugada(pos(4, 2), 1),
@@ -143,9 +147,10 @@ TEST(sugerir121TEST, conPatronPosicionesOcupadasConBanderas){
             pos(3, 3)
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TConPatron, b, j, p);
     ASSERT_FALSE(f);
 }
+
 TEST(sugerir121TEST, conPatronPosicionesOcupadasConJugadasYBanderas){
     jugadas j = {
             jugada(pos(3, 2), 2),jugada(pos(2, 2), 1),jugada(pos(4, 2), 1),
@@ -161,9 +166,10 @@ TEST(sugerir121TEST, conPatronPosicionesOcupadasConJugadasYBanderas){
             pos(3, 1), pos(3, 3)
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TConPatron, b, j, p);
     ASSERT_FALSE(f);
 }
+
 TEST(sugerir121TEST, multiplesPatrones){
     jugadas j = {
             jugada(pos(0, 2), 1),jugada(pos(1, 2), 2),jugada(pos(2, 2), 1),
@@ -172,11 +178,12 @@ TEST(sugerir121TEST, multiplesPatrones){
     banderitas b = {
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TConMultiplesPatrones, b, j, p);
     ASSERT_TRUE(f);
     bool r = (p.first==1&&(p.second==1||p.second==3))||(p.first==3&&(p.second==1||p.second==3));
     ASSERT_TRUE(r);
 }
+
 TEST(sugerir121TEST, multiplesPatronesUnoOcupado){
     jugadas j = {
             jugada(pos(0, 2), 1),jugada(pos(1, 2), 2),jugada(pos(2, 2), 1),
@@ -187,7 +194,7 @@ TEST(sugerir121TEST, multiplesPatronesUnoOcupado){
             pos(1, 1), pos(1, 3)
     };
     pos p;
-    bool f = sugerirAutomatico121(sugerir123TSinPatron, b, j, p);
+    bool f = sugerirAutomatico121(sugerir121TConMultiplesPatrones, b, j, p);
     ASSERT_TRUE(f);
     bool r = p.first==3&&(p.second==1||p.second==3);
     ASSERT_TRUE(r);
