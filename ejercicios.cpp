@@ -12,7 +12,6 @@
 using namespace std;
 
 /******++++**************************** EJERCICIO minasAdyacentes ***********+++***********************/
-
 /** O(1), ya que ambos ciclos iteran 3 veces, dando un total de 9 iteraciones que no cambian según el tamaño
  *  del tablero.
  */
@@ -30,11 +29,9 @@ int minasAdyacentes(tablero &t, pos p) {
 }
 
 /******++++**************************** EJERCICIO plantarBanderita ***********+++***********************/
-
-/** Sea n = |b|. Entonces, esta función posee complejidad O(n), ya que para buscar si la posición ya posee
- *  bandera se realiza una búsqueda lineal que ya se sabe que tiene tal complejidad computacional
- *  (vista en clase), y que si existe un índice con tal posición en b, la remoción del elemento toma un tiempo
- *  acotado por O(n), ya que se recorre cada elemento de b exactamente una vez.
+/** Sea n = |b|. Entonces, esta función posee complejidad O(n), ya que en el peor caso, en el cual
+ *  la posición ya fue marcada, recorre toda la lista b exactamente 1 vez, tomando un tiempo O(1) sobre
+ *  cada elemento.
  */
 void cambiarBanderita(tablero &t, jugadas &j, pos p, banderitas &b) {
     int i = 0;
@@ -43,8 +40,9 @@ void cambiarBanderita(tablero &t, jugadas &j, pos p, banderitas &b) {
     if (i == b.size())
         b.push_back(p);
     else {
-        /** Recorre el resto de b desde la posición i, pasando por cada elemento exactamente 1 vez, por lo que
-         *  este ciclo posee complejidad O(n).
+        /** Recorre el resto de b desde la posición i hasta el final, con tal de mover todos los elementos una
+         *  posición detras y luego borrar el último elemento. "En total" se recorre toda la lista de banderas
+         *  una vez, tomando un tiempo O(1) sobre cada elemento.
          */
         while (i < b.size() - 1) {
             b[i] = b[i + 1];
@@ -55,8 +53,9 @@ void cambiarBanderita(tablero &t, jugadas &j, pos p, banderitas &b) {
 }
 
 /******++++**************************** EJERCICIO perdio ***********+++***********************/
-/** O(n) ya que recorre cada elemento de j a lo sumo una vez. En el peor caso, en el cual el jugador todavía
- *  no perdió, se recorre cada elemento exactamente una vez.
+/** Sea n = |j|. Entonces el algoritmo tiene complejidad O(n) ya que recorre cada elemento de j a lo sumo una vez y se
+ *  pierde un tiempo O(1) en cada elemento. En el peor caso, en el cual el jugador todavía no perdió, se recorre cada
+ *  elemento exactamente una vez.
  */
 bool perdio(tablero &t, jugadas &j) {
     int i = 0;
@@ -66,10 +65,11 @@ bool perdio(tablero &t, jugadas &j) {
 }
 
 /******++++**************************** EJERCICIO gano ***********+++***********************/
-/** O(n^2), ya que se recorre cada posición del tablero de tamaño n*n exactamente una vez y luego se recorre
- *  cada elemento del registro de jugadas de longitud m a lo sumo una vez (y exactamente una vez en caso de
- *  que el jugador no haya perdido). Como m es a lo sumo m^2 (no puede haber mas jugadas que celdas en el
- *  tablero por la precondición dada), m = O(n^2), justificando la susodicha complejidad.
+/** Sea n = |t| y m = |j|. Entonces la complejidad del algoritmo es O(n^2+m) = O(2n^2) = O(n^2), ya que se
+ *  recorre cada posición del tablero de tamaño n*n exactamente una vez y luego se recorre cada elemento del
+ *  registro de jugadas de longitud m a lo sumo una vez (y exactamente una vez en caso de que el jugador no
+ *  haya perdido). Como m es a lo sumo n^2 (no puede haber mas jugadas que celdas en el tablero por la
+ *  precondición dada), m = O(n^2), justificando lo dicho.
  */
 bool gano(tablero &t, jugadas &j) {
     int cantidadDeCeldasVacías = 0;
@@ -90,6 +90,7 @@ bool gano(tablero &t, jugadas &j) {
         i++;
         cantidadDeCeldasVacías--;
     }
+
     return i == m && cantidadDeCeldasVacías == 0;
 }
 
@@ -98,20 +99,23 @@ bool gano(tablero &t, jugadas &j) {
  *  de explorar todas las celdas libres adyacentes a la posición a jugar. Inicialmente, posicionesAConsiderar
  *  posee solo la posición a jugar, que por la precondición dada se sabe que es válida. Considerando el peor
  *  caso, en el cual toda celda está libre de minas (ya que se considerará toda celda al menos 1 vez),
- *  toda celda desbloqueará todas las que la rodeen, la cual pueden ser a lo sumo 9 celdas (tomando en cuenta
+ *  toda celda desbloqueará todas las que la rodeen, la cual pueden ser a lo sumo 8 celdas (tomando en cuenta
  *  los bordes del tablero). Como toda celda desbloquea a las que tiene alrededor, cada celda puede llegar a
  *  "descubrir" (ubicar en posicionesAConsiderar) a la celda que la descubrió inicialmente. Por lo tanto, cada
- *  celda puede ser "considerada" a lo sumo 9 veces (una constante) por el algoritmo, ya que sus 9 celdas
+ *  celda puede ser "considerada" a lo sumo 8 veces (una constante) por el algoritmo, ya que sus 8 celdas
  *  vecinas pueden "descubrirla". Ahora queda analizar cuanto tiempo toma "considerar" cada celda. Debido a
  *  que por cada celda a "considerar" se llaman a las funciones auxiliares posicionValida (de complejidad
  *  O(1)), posicionYaJugada (de complejidad O(k)), posicionConBandera (de complejidad O(l)) y minasAdyacentes
- *  (de complejidad O(1)) e itera sobre las 9 celdas vecinas exactamente una vez (lo cual conlleva una
- *  complejidad O(1)) para "descubrirlas", se suma un tiempo perteneciente a la complejidad O(k+l). Por lo
- *  tanto, se resuelve que el algoritmo tiene complejidad computacional O(n^2*(k+l)).
+ *  (de complejidad O(1)) e itera sobre las 8 celdas vecinas exactamente una vez para "descubrirlas" (lo cual conlleva
+ *  una complejidad O(1)), se suma un tiempo perteneciente a la complejidad O(k+l). Por lo tanto, se resuelve que el
+ *  algoritmo tiene complejidad computacional O(n^2*(k+l)). Como se dijo en el ejercicio "gano", tanto k como l pueden
+ *  ser a lo sumo n^2 (no puede jugarse ni plantar bandera en posiciones fuera del tablero y no se puede jugar en una
+ *  celda marcada ni viceversa), O(k+l) = O(n^2), por lo que el algoritmo tiene complejidad O(n^2*(k+l)) = O(n^2*n^2) =
+ *  O(n^4).
  */
 void jugarPlus(tablero &t, banderitas &b, pos p, jugadas &j) {
     // Si tiene una mina, nunca vamos a revelar más posiciones que la jugada
-    if (t[p.first][p.second] == cMINA) {
+    if (hayMinaEnPosicion(t, p)) {
         j.push_back(jugada(p, minasAdyacentes(t, p)));
         return;
     }
@@ -151,7 +155,10 @@ void jugarPlus(tablero &t, banderitas &b, pos p, jugadas &j) {
  *  a lo sumo 1 vez (y exactamente 1 vez en el peor caso, que el tablero no tenga una posición sugerible) cada
  *  celda del tablero de tamaño n*n, y para cada celda se llama a las funciones auxiliares posicionYaJugada
  *  (de complejidad O(k)), posicionConBandera (de complejidad O(l)) y esAdyacenteA121 (de complejidad O(k)),
- *  que en total consumen un tiempo perteneciente a O(l+k) (O(k)+O(l)+O(k)=O(k+l)).
+ *  que en total consumen un tiempo perteneciente a O(l+k) (O(k)+O(l)+O(k)=O(k+l)). Como se dijo en el ejercicio
+ *  "gano", tanto k como l pueden ser a lo sumo n^2 (no puede jugarse ni plantar bandera en posiciones fuera del
+ *  tablero y no se puede jugar en una celda marcada ni viceversa), O(k+l) = O(n^2), por lo que el algoritmo tiene
+ *  complejidad O(n^2*(k+l)) = O(n^2*n^2) = O(n^4).
  */
 bool sugerirAutomatico121(tablero &t, banderitas &b, jugadas &j, pos &p) {
     int n = t.size();

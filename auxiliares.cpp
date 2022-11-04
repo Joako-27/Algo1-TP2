@@ -31,8 +31,10 @@ bool hayMinaEnPosicion(tablero &t, pos p) {
     return t[p.first][p.second] == cMINA;
 }
 
-/** O(n), ya que recorre en el peor de los casos (el caso donde la posición no fue jugada) cada elemento de j
- *  exactamente 1 vez.
+/** Sea m = |j|. Entonces el algoritmo tiene complejidad O(m), ya que recorre en el peor de los casos
+ *  (el caso donde la posición no fue jugada) cada elemento de j exactamente 1 vez. Sea n la longitud del
+ *  tablero (de tamaño n*n), entonces m = O(n^2), ya que se puede jugar en a lo sumo n^2 posiciones válidas.
+ *  Por lo tanto, la complejidad es O(n^2).
  */
 bool posicionYaJugada(pos p, jugadas &j) {
     int i = 0;
@@ -41,8 +43,10 @@ bool posicionYaJugada(pos p, jugadas &j) {
     return i < n;
 }
 
-/** O(n), ya que recorre en el peor de los casos (el caso donde la posición no posee bandera) cada elemento
- *  de b exactamente 1 vez.
+/** Sea m = |b|. Entonces el algoritmo tiene complejidad O(m), ya que recorre en el peor de los casos
+ *  (el caso donde la posición no posee bandera) cada elemento de b exactamente 1 vez. Sea n la longitud del
+ *  tablero (de tamaño n*n), entonces m = O(n^2), ya que se puede marcar en a lo sumo n^2 posiciones válidas.
+ *  Por lo tanto, la complejidad es O(n^2).
  */
 bool posicionConBandera(pos p, banderitas &b) {
     int i = 0;
@@ -51,8 +55,9 @@ bool posicionConBandera(pos p, banderitas &b) {
     return i < n;
 }
 
-/** O(n), ya que recorre en el peor de los casos (el caso donde la posición no fue jugada) cada elemento de j
- *  exactamente 1 vez.
+/** Sea n = |j|. Entonces el algoritmo tiene complejidad O(n), ya que recorre en el peor de los casos
+ *  (el caso donde la posición no fue jugada) cada elemento de j exactamente 1 vez, usando un tiempo O(1)
+ *  sobre cada elemento.
  */
 int minasAlrededorDeJugada(pos p, jugadas &j) {
     int i = 0;
